@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Words — split the pile, bank the words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Fusion Words game">
+  <header class="topbar">
+    <div class="brand">⚛ FUSION <span>WORDS</span></div>
+    <div class="stats">
+      <div class="stat"><span class="label">SCORE</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">ROUND</span><span id="round" class="value">– / 8</span></div>
+      <div class="stat"><span class="label">STREAK</span><span id="streak" class="value">🔥 0</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="time" class="value">2:00</span></div>
+    </div>
+  </header>
+  <div id="timerbar"><div id="timerfill"></div></div>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1>FUSION <span>WORDS</span></h1>
+    <p class="tagline">Two words walk into a reactor. One pile of letters comes out.<br><strong>Split the pile back into two real words — before the timer melts.</strong></p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Each round fuses 2 hidden words</strong> into one shuffled pile of letter tiles.</li>
+        <li><strong>Click tiles (or type)</strong> to spell a word, then press <strong>BANK</strong> or Enter. Real words only — 3 letters or more.</li>
+        <li><strong>Split the whole pile:</strong> your words must use up every tile, and the leftover letters must still make a word. A real word that strands the leftovers is refused!</li>
+        <li><strong>Chain banks without a miss</strong> to build a streak — streaks pay bonus points. Long words pay extra.</li>
+        <li><strong>Stuck?</strong> HINT reveals the first letter of a word still in the pile (−5 pts, once a round).</li>
+      </ol>
+      <p class="twist">⚛ THE TWIST: you are not finding <em>one</em> word — you are <strong>un-fusing</strong> two. The split is the puzzle.</p>
+      <p class="controls">CONTROLS — Mouse: click tiles · Keyboard: type letters, Enter = bank, Backspace = undo a letter, Esc = clear · 8 rounds · 120 seconds</p>
+    </div>
+    <button id="btn-start" class="bigbtn">▶ START FUSING</button>
+    <p class="foot">A small, complete word game. No install, no network, no account. Just letters.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <div class="banked" id="banked"><span class="banked-label">BANKED THIS ROUND:</span><span id="banked-words">—</span></div>
+    <div id="tiles" class="tiles" aria-label="Letter tiles"></div>
+    <div id="current" class="current" aria-live="polite"><span class="current-label">YOUR WORD:</span><span id="current-word">_</span></div>
+    <div class="actions">
+      <button id="btn-bank" class="btn primary">✓ BANK WORD</button>
+      <button id="btn-clear" class="btn">✕ CLEAR</button>
+      <button id="btn-hint" class="btn">💡 HINT (−5)</button>
+      <button id="btn-quit" class="btn ghost">QUIT</button>
+    </div>
+    <p id="feedback" class="feedback" role="status">Spell a word from the tiles, then bank it.</p>
+    <p class="round-note" id="round-note"></p>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">TIME'S UP!</h1>
+    <p class="tagline" id="end-sub">The reactor cools. Here is how you did.</p>
+    <div class="results">
+      <div class="result"><span class="label">FINAL SCORE</span><span id="final-score" class="bigvalue">0</span></div>
+      <div class="result"><span class="label">ROUNDS SOLVED</span><span id="final-rounds" class="bigvalue">0 / 8</span></div>
+      <div class="result"><span class="label">WORDS BANKED</span><span id="final-words" class="bigvalue">0</span></div>
+      <div class="result"><span class="label">BEST WORD</span><span id="final-best" class="bigvalue">—</span></div>
+    </div>
+    <p id="end-words" class="end-words"></p>
+    <button id="btn-again" class="bigbtn">↻ PLAY AGAIN</button>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
