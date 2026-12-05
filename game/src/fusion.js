@@ -118,10 +118,7 @@ export function bankWord(round, word) {
     current: [],
     streak,
     solved,
-    tiles: round.tiles.map((t) => {
-      // Mark the tiles this word consumed as used, in tile order.
-      return t;
-    }),
+    tiles: round.tiles,
   };
   // Mark consumed tiles: walk the word's letters over unused tiles.
   const need = letterCounts(w);
